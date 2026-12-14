@@ -5,7 +5,7 @@ Link:    https://leetcode.com/problems/two-sum/
 
 === THINK BEFORE YOU CODE (fill this in) ===
 1. Problem in my own words:
-
+ 
 2. Which signal told me it's this pattern?
 
 3. Brute force idea and its complexity:
@@ -23,10 +23,14 @@ Still stuck? Ask Claude:
 
 from typing import List, Optional  # noqa: F401
 
-
-# Paste LeetCode's starter code here and write your solution.
-
-
+def two_sum(numbers: List[int], target: int) -> Optional[List[int]]:
+    Result = {}
+    for i, num in enumerate(numbers):
+        need = target - num
+        if need in Result:
+            return [Result[need], i]
+        Result[num] = i
+    return None
 
 if __name__ == "__main__":
     # Try the examples from the problem page here.
